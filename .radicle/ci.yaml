@@ -1,0 +1,15 @@
+# Radicle CI (ci-adapter): the part of go-ci.yml that needs no browser, run as a hardened Kubernetes Job. The image is the same digest as the Dockerfile's builder.
+# The browser tests of the default page stay on GitHub Actions.
+version: 1
+jobs:
+  - name: go
+    image: docker.io/library/golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff
+    needs_network: mirrors
+    resources: small
+    run:
+      # The root filesystem is read-only: the caches live in /tmp, and the toolchain in the image is the one go.mod names.
+      - export GOCACHE=/tmp/gocache GOPATH=/tmp/go GOTOOLCHAIN=local GOTELEMETRY=off
+      - go mod download
+      - go vet ./...
+      - go test -race ./...
+      - CGO_ENABLED=0 go build -trimpath -o /tmp/static-server .
