@@ -23,9 +23,9 @@ FULL_TAGS := $(foreach r,$(REGISTRIES),$(r)/$(IMAGE):$(VERSION))
 # Passed as --build-arg so forks override via make variables, not Dockerfile edits.
 VENDOR            ?= Meddleware
 DESCRIPTION       ?= Minimal scratch container image serving static files via stdlib Go HTTP.
-SOURCE_URL        ?= https://github.com/meddleware-org/static-server
-DOCUMENTATION_URL ?= https://github.com/meddleware-org/static-server\#readme
-IMAGE_URL         ?= https://quay.io/meddleware-org/static-server
+SOURCE_URL        ?= https://github.com/meddleware-hq/static-server
+DOCUMENTATION_URL ?= https://github.com/meddleware-hq/static-server\#readme
+IMAGE_URL         ?= https://quay.io/meddleware/static-server
 
 # ── index.html template variables ────────────────────────────────────────────
 # The Dockerfile renders these into /app/default/index.html at build time with sed.
@@ -34,7 +34,7 @@ SITE_TITLE        ?= static-server
 SITE_KEYWORDS     ?= static-server, container, docker, kubernetes, go, golang, scratch, file server, oci, configmap
 SITE_AUTHOR_URL   ?= https://meddleware.co.uk
 OG_URL            ?=
-IMAGE_REF         ?= quay.io/meddleware-org/static-server
+IMAGE_REF         ?= quay.io/meddleware/static-server
 SCHEMA_LICENSE_URL ?= https://opensource.org/licenses/0BSD
 
 BUILD_ARGS := \

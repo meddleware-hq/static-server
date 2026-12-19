@@ -6,7 +6,7 @@ partial content without supplying every file.
 
 ## Project identity
 
-- **Module:** `github.com/meddleware-org/static-server`
+- **Module:** `github.com/meddleware-hq/static-server`
 - **License:** BSD Zero Clause (0BSD)
 - **Language:** Go 1.26 (`go.mod` pins the toolchain), stdlib-only
 - **Runtime base:** `scratch` (zero OS footprint)
@@ -79,7 +79,7 @@ Every file has a header and every identifier a doc comment that starts with its 
 | --- | --- |
 | `main.go` | All server logic: cascade filesystem, graceful shutdown, middleware, endpoints |
 | `main_test.go` | Full test suite over real HTTP — endpoints, middleware, cascade, path confinement, headers, cache behaviour, and the "every option is documented" check |
-| `go.mod` | Module declaration (`github.com/meddleware-org/static-server`); no external dependencies |
+| `go.mod` | Module declaration (`github.com/meddleware-hq/static-server`); no external dependencies |
 | `Dockerfile` | Multi-stage build: digest-pinned `golang` bookworm builder (checked against the `go.mod` toolchain) → `scratch` runtime |
 | `Makefile` | Build, test, and push targets; all registry coordinates and metadata are Make variables |
 | `.env.example` | All configurable values with defaults and descriptions |
@@ -196,9 +196,9 @@ The raw template is at `/app/default/index.html.tpl` inside the image.
 | `VENDOR` | `Meddleware` | meta author, JSON-LD author name |
 | `SITE_AUTHOR_URL` | `https://meddleware.co.uk` | JSON-LD author URL |
 | `OG_URL` | `` (empty) | og:url; set to deployment URL via initContainer for social sharing |
-| `SOURCE_URL` | `https://github.com/meddleware-org/static-server` | body links, JSON-LD codeRepository |
-| `IMAGE_URL` | `https://quay.io/meddleware-org/static-server` | JSON-LD downloadUrl (with https scheme) |
-| `IMAGE_REF` | `quay.io/meddleware-org/static-server` | docker run and Kubernetes YAML examples |
+| `SOURCE_URL` | `https://github.com/meddleware-hq/static-server` | body links, JSON-LD codeRepository |
+| `IMAGE_URL` | `https://quay.io/meddleware/static-server` | JSON-LD downloadUrl (with https scheme) |
+| `IMAGE_REF` | `quay.io/meddleware/static-server` | docker run and Kubernetes YAML examples |
 | `VERSION` | `dev` | JSON-LD version |
 | `SCHEMA_LICENSE_URL` | `https://opensource.org/licenses/0BSD` | JSON-LD license URL |
 
@@ -209,6 +209,6 @@ The raw template is at `/app/default/index.html.tpl` inside the image.
 | `QUAY_REGISTRY` / `QUAY_NAMESPACE` | `quay.io` / `meddleware-org` | quay.io registry and namespace |
 | `DOCKERHUB_REGISTRY` / `DOCKERHUB_NAMESPACE` | `docker.io` / `meddleware` | Docker Hub |
 | `PRIVATE_REGISTRY` / `PRIVATE_NAMESPACE` | `registry.meddleware.co.uk` / `meddleware-org` | Self-hosted registry |
-| `secrets.QUAY_USERNAME` / `secrets.QUAY_TOKEN` | — | quay.io credentials |
-| `secrets.DOCKERHUB_USERNAME` / `secrets.DOCKERHUB_TOKEN` | — | Docker Hub credentials |
+| `vars.QUAY_USERNAME` / `secrets.QUAY_TOKEN` | — | quay.io credentials |
+| `vars.DOCKERHUB_USERNAME` / `secrets.DOCKERHUB_TOKEN` | — | Docker Hub credentials |
 | `secrets.PRIVATE_REGISTRY_USERNAME` / `secrets.PRIVATE_REGISTRY_TOKEN` | — | Self-hosted credentials |

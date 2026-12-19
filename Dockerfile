@@ -20,9 +20,9 @@ RUN grep -q "^toolchain $(go env GOVERSION)$" go.mod || { echo "builder $(go env
 ARG VERSION=dev
 ARG VENDOR="Meddleware"
 ARG DESCRIPTION="Minimal scratch container image serving static files via stdlib Go HTTP."
-ARG SOURCE_URL="https://github.com/meddleware-org/static-server"
-ARG DOCUMENTATION_URL="https://github.com/meddleware-org/static-server#readme"
-ARG IMAGE_URL="https://quay.io/meddleware-org/static-server"
+ARG SOURCE_URL="https://github.com/meddleware-hq/static-server"
+ARG DOCUMENTATION_URL="https://github.com/meddleware-hq/static-server#readme"
+ARG IMAGE_URL="https://quay.io/meddleware/static-server"
 
 # index.html template variables — all identifying values in the default page.
 # The template (public/index.html) uses ${VAR} placeholders; sed (below) renders
@@ -32,7 +32,7 @@ ARG SITE_TITLE="static-server"
 ARG SITE_KEYWORDS="static-server, container, docker, kubernetes, go, golang, scratch, file server, oci, configmap"
 ARG SITE_AUTHOR_URL="https://meddleware.co.uk"
 ARG OG_URL=""
-ARG IMAGE_REF="quay.io/meddleware-org/static-server"
+ARG IMAGE_REF="quay.io/meddleware/static-server"
 ARG SCHEMA_LICENSE_URL="https://opensource.org/licenses/0BSD"
 
 # Set by BuildKit/podman from --platform; a plain builder that leaves them empty fails the guard below.
@@ -85,9 +85,9 @@ FROM scratch
 ARG VERSION=dev
 ARG VENDOR="Meddleware"
 ARG DESCRIPTION="Minimal scratch container image serving static files via stdlib Go HTTP."
-ARG SOURCE_URL="https://github.com/meddleware-org/static-server"
-ARG DOCUMENTATION_URL="https://github.com/meddleware-org/static-server#readme"
-ARG IMAGE_URL="https://quay.io/meddleware-org/static-server"
+ARG SOURCE_URL="https://github.com/meddleware-hq/static-server"
+ARG DOCUMENTATION_URL="https://github.com/meddleware-hq/static-server#readme"
+ARG IMAGE_URL="https://quay.io/meddleware/static-server"
 
 LABEL org.opencontainers.image.title="static-server" \
       org.opencontainers.image.description="${DESCRIPTION}" \

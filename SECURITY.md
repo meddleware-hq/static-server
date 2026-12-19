@@ -6,7 +6,7 @@ This policy covers security issues in:
 
 - The Go binary (`main.go`) — vulnerabilities in request handling, header injection, path traversal, or similar
 - The container image build (`Dockerfile`) — issues arising from the base image or build configuration
-- The published images at `quay.io/meddleware-org/static-server` and `docker.io/meddleware/static-server`
+- The published images at `quay.io/meddleware/static-server` and `docker.io/meddleware/static-server`
 
 ## Invariants
 
@@ -22,9 +22,9 @@ This policy covers security issues in:
 
   ```bash
   cosign verify \
-    --certificate-identity-regexp '^https://github.com/meddleware-org/static-server/\.github/workflows/docker-publish\.yml@refs/tags/v' \
+    --certificate-identity-regexp '^https://github.com/meddleware-hq/static-server/\.github/workflows/docker-publish\.yml@refs/tags/v' \
     --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-    quay.io/meddleware-org/static-server@<digest>
+    quay.io/meddleware/static-server@<digest>
   ```
 
 It does not cover:

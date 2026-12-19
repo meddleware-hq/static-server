@@ -101,4 +101,4 @@
 
 ## Source
 
-    https://github.com/meddleware-org/static-server
+    https://github.com/meddleware-hq/static-server

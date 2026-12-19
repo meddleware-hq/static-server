@@ -13,19 +13,19 @@ A minimal scratch container image (~5 MB) that serves static files via a fully s
 
 ```bash
 # Run with the default landing page
-docker run -p 8080:8080 quay.io/meddleware-org/static-server:latest
+docker run -p 8080:8080 quay.io/meddleware/static-server:latest
 
 # Serve your own content
 docker run -p 8080:8080 \
   -v "$(pwd)/dist:/app/public:ro" \
-  quay.io/meddleware-org/static-server:latest
+  quay.io/meddleware/static-server:latest
 ```
 
 ## Container registries
 
 ```text
-quay.io/meddleware-org/static-server:latest
-quay.io/meddleware-org/static-server:v0.1.0
+quay.io/meddleware/static-server:latest
+quay.io/meddleware/static-server:v0.1.0
 docker.io/meddleware/static-server:latest
 docker.io/meddleware/static-server:v0.1.0
 ```
@@ -96,7 +96,7 @@ spec:
     spec:
       containers:
         - name: static-server
-          image: quay.io/meddleware-org/static-server:latest
+          image: quay.io/meddleware/static-server:latest
           ports:
             - containerPort: 8080
           readinessProbe:
@@ -152,7 +152,7 @@ files you want to customise — the rest are served from the baked-in copies.
 spec:
   containers:
     - name: static-server
-      image: quay.io/meddleware-org/static-server:latest
+      image: quay.io/meddleware/static-server:latest
       volumeMounts:
         - name: public
           mountPath: /app/public/index.html
@@ -188,7 +188,7 @@ spec:
           mountPath: /public
   containers:
     - name: static-server
-      image: quay.io/meddleware-org/static-server:latest
+      image: quay.io/meddleware/static-server:latest
       volumeMounts:
         - name: public
           mountPath: /app/public
@@ -222,7 +222,7 @@ spec:
           mountPath: /public
   containers:
     - name: static-server
-      image: quay.io/meddleware-org/static-server:latest
+      image: quay.io/meddleware/static-server:latest
       volumeMounts:
         - name: public
           mountPath: /app/public
@@ -271,11 +271,11 @@ make build-multi VERSION=v0.1.0 \
 
 ```bash
 docker build --build-arg VERSION=v0.1.0 \
-  -t quay.io/meddleware-org/static-server:v0.1.0 .
+  -t quay.io/meddleware/static-server:v0.1.0 .
 
 docker buildx build --platform linux/amd64,linux/arm64 \
   --build-arg VERSION=v0.1.0 --push \
-  -t quay.io/meddleware-org/static-server:v0.1.0 .
+  -t quay.io/meddleware/static-server:v0.1.0 .
 ```
 
 The builder stage runs on the build host and cross-compiles for `--platform`, so a multi-platform build needs no
@@ -294,9 +294,9 @@ No file editing required — forks and operators pass only what differs from the
 | `VERSION` | `dev` |
 | `VENDOR` | `Meddleware` |
 | `DESCRIPTION` | Minimal scratch container image serving static files via stdlib Go HTTP. |
-| `SOURCE_URL` | `https://github.com/meddleware-org/static-server` |
-| `DOCUMENTATION_URL` | `https://github.com/meddleware-org/static-server#readme` |
-| `IMAGE_URL` | `https://quay.io/meddleware-org/static-server` |
+| `SOURCE_URL` | `https://github.com/meddleware-hq/static-server` |
+| `DOCUMENTATION_URL` | `https://github.com/meddleware-hq/static-server#readme` |
+| `IMAGE_URL` | `https://quay.io/meddleware/static-server` |
 
 **index.html template variables** (substituted into the default page at build time with `sed`; the raw template keeps the `${VAR}` placeholders for `envsubst` in an initContainer):
 
@@ -308,9 +308,9 @@ No file editing required — forks and operators pass only what differs from the
 | `VENDOR` | `Meddleware` | meta author, JSON-LD author name |
 | `SITE_AUTHOR_URL` | `https://meddleware.co.uk` | JSON-LD author URL |
 | `OG_URL` | `` (empty) | og:url — set to your deployment URL via initContainer |
-| `SOURCE_URL` | `https://github.com/meddleware-org/static-server` | body links, JSON-LD codeRepository |
-| `IMAGE_URL` | `https://quay.io/meddleware-org/static-server` | JSON-LD downloadUrl (with https scheme) |
-| `IMAGE_REF` | `quay.io/meddleware-org/static-server` | docker run and Kubernetes YAML examples |
+| `SOURCE_URL` | `https://github.com/meddleware-hq/static-server` | body links, JSON-LD codeRepository |
+| `IMAGE_URL` | `https://quay.io/meddleware/static-server` | JSON-LD downloadUrl (with https scheme) |
+| `IMAGE_REF` | `quay.io/meddleware/static-server` | docker run and Kubernetes YAML examples |
 | `VERSION` | `dev` | JSON-LD version |
 | `SCHEMA_LICENSE_URL` | `https://opensource.org/licenses/0BSD` | JSON-LD license |
 

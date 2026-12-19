@@ -1,4 +1,4 @@
-module github.com/meddleware-org/static-server
+module github.com/meddleware-hq/static-server
 
 go 1.26.6
 

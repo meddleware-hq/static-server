@@ -94,7 +94,7 @@ corpus-format audit.
 
 | Field | Value |
 | --- | --- |
-| Images | `quay.io/meddleware-org/static-server:0.1.9@sha256:af6cc284…edc72`; `docker.io/meddleware/static-server:0.1.9@sha256:af6cc284…edc72` (released 2026-10-19, digests read from both registries; 0.1.8 was `sha256:e32cf42b…4000`, released and signature-verified 2026-10-18; 0.1.7 was `sha256:2e227311…2379`); `registry.meddleware.co.uk/…` (best-effort, fails without credentials — maintainer item) |
+| Images | `quay.io/meddleware/static-server:0.1.9@sha256:af6cc284…edc72`; `docker.io/meddleware/static-server:0.1.9@sha256:af6cc284…edc72` (released 2026-10-19, digests read from both registries; 0.1.8 was `sha256:e32cf42b…4000`, released and signature-verified 2026-10-18; 0.1.7 was `sha256:2e227311…2379`); `registry.meddleware.co.uk/…` (best-effort, fails without credentials — maintainer item) |
 | Base images | builder `golang:1.26.9-bookworm@sha256:d9c68c2c…`; runtime `scratch` |
 | Runtime user | `USER 65534` in the Dockerfile (`nobody`, 65534:65534 via the generated `/etc/passwd`); consumer pods add `runAsNonRoot`, `runAsUser: 65534`, no privilege escalation, all capabilities dropped and `RuntimeDefault` seccomp (checked in the ten consumer deployments that run it: access-gate-ui, dashboard, dev, docs, landing, sealed-storage-ui, token-issuance-ui, treasury-ui, walrus-storage-ui, status) |
 | Runtime FS | `/app/default` (baked), `/app/public` (operator mount or consumer `COPY`); consumer pods set `readOnlyRootFilesystem: true` |
@@ -374,11 +374,11 @@ scan regressions can reach a tag.
 **Remediation / evidence:**
 
 - **Fixed in 0.1.6** (`192b01f`): the release summary now prints
-  `--certificate-identity-regexp '^https://github.com/meddleware-org/static-server/\.github/workflows/docker-publish\.yml@refs/tags/v'`
+  `--certificate-identity-regexp '^https://github.com/meddleware-hq/static-server/\.github/workflows/docker-publish\.yml@refs/tags/v'`
   with the GitHub OIDC issuer, and SECURITY.md carries the same command (against the quay.io image).
   The README does not repeat it. The workspace's `bootstrap/images/verify-digests.sh` verified each
-  pinned digest against a per-image `https://github.com/meddleware-org/<name>/` identity prefix on
-  2026-10-09 (16/16 valid); since 2026-10-18 its default identity is workflow-anchored (`^https://github\.com/meddleware-org/${name}/\.github/workflows/docker-publish\.yml@refs/tags/v` , 16/16 valid).
+  pinned digest against a per-image `https://github.com/meddleware-hq/<name>/` identity prefix on
+  2026-10-09 (16/16 valid); since 2026-10-18 its default identity is workflow-anchored (`^https://github\.com/meddleware-hq/${name}/\.github/workflows/docker-publish\.yml@refs/tags/v` , 16/16 valid).
 - **Cluster admission (OQ3):** the `ClusterImagePolicy` in `k8s/base/infrastructure/policy-controller`
   pins the GitHub issuer and a `meddleware-org/<any repo>/.github/workflows/…` regexp (any workflow of
   any org repository, not this one) and is in `warn` mode. That is a platform item (not this repository);
@@ -1107,7 +1107,7 @@ per consumer is that consumer's audit; the image's own default page is served un
   - **Findings and gates:** no change (F4 RESOLVED, OQ2 decided, pre-mainnet open only for the external review).
   - Dependabot policy encoded in .github/dependabot.yml (majors declined); open PRs merged 2026-10-19
   - `docker-publish.yml`: the private rebuild jobs are replaced by one `mirror-private` job that copies the published quay.io image (and its cosign artifacts) to the self-hosted registry by digest and fails unless the digest and the signature match (build once, promote by digest; committed locally, not yet released; the `PRIVATE_REGISTRY_*` credentials are still unset).
-- 2026-10-18 — cosign identity in the workspace script: the default identity in `bootstrap/images/verify-digests.sh` is now workflow-anchored (`^https://github\.com/meddleware-org/${name}/\.github/workflows/docker-publish\.yml@refs/tags/v`); all 16 deployed and contingency images verified valid against it (`STRICT=0 bash bootstrap/images/verify-digests.sh`). This audit has no finding for it (F3 is RESOLVED on the published command); the F3 evidence sentence is updated. Unchanged: the cluster `ClusterImagePolicy` (OQ3, platform item).
+- 2026-10-18 — cosign identity in the workspace script: the default identity in `bootstrap/images/verify-digests.sh` is now workflow-anchored (`^https://github\.com/meddleware-hq/${name}/\.github/workflows/docker-publish\.yml@refs/tags/v`); all 16 deployed and contingency images verified valid against it (`STRICT=0 bash bootstrap/images/verify-digests.sh`). This audit has no finding for it (F3 is RESOLVED on the published command); the F3 evidence sentence is updated. Unchanged: the cluster `ClusterImagePolicy` (OQ3, platform item).
 
 - 2026-10-20 — image build moved off QEMU in 0.1.10 (commit e39de2e): the builder stage is `FROM --platform=$BUILDPLATFORM` and cross-compiles with `GOOS=$TARGETOS GOARCH=$TARGETARCH` (no default for either; the `RUN` aborts if one is empty; a `go version -m` step asserts the binary's `GOARCH` equals the target); `docker-publish.yml` has no `docker/setup-qemu-action` step, so no privileged binfmt step runs in the release. Proof with rootless podman (builder pinned by digest, no binfmt handler registered): the amd64 image built from the 0.1.9 sources equals the published 0.1.9 in every file (both architectures; the arm64 binary, `f0a421b2…`, is ELF aarch64 and equals the published one, so the QEMU build was already correct for this image: its `go build` line set no `GOARCH`). Checks: `go vet`, `go test -race` on go1.26.9, `scripts/smoke.sh` on the podman-built image. No finding changes. With this change all six Go and Node images of the fleet build natively (no emulated step remains).
 

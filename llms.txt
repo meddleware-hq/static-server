@@ -16,7 +16,7 @@ ConfigMap volume mounts. Any operator can override content by mounting their own
 - `main.go` — HTTP server: cascade filesystem rooted with `os.OpenRoot`, dot-file hiding, SPA history fallback, clean URLs, 404 page, cache-control, precompressed asset serving, MIME registration, security headers (+optional CSP with a script nonce), GET/HEAD-only, structured slog logging, graceful shutdown, `/healthz`, `/version`, `-healthcheck` one-shot flag
 - `main_test.go` — real-HTTP tests (`httptest`) covering all endpoints, middleware, cascade filesystem, path confinement, header and cache behaviour, and that every option is documented in every reference surface
 - `Dockerfile` — multi-stage build (digest-pinned golang bookworm builder, checked against the `go.mod` toolchain → scratch runtime); OCI labels injected via ARG; baked-in defaults copied to `/app/default`
-- `go.mod` — module `github.com/meddleware-org/static-server`, Go 1.26 (toolchain pinned), stdlib-only
+- `go.mod` — module `github.com/meddleware-hq/static-server`, Go 1.26 (toolchain pinned), stdlib-only
 - `Makefile` — parameterised build/push/test targets; all registry coordinates and OCI metadata are Make variables
 - `.env.example` — documents all configurable environment variables with defaults
 - `public/index.html` — template: all identifying values are `${VAR}` placeholders; rendered with `sed` at build time into `/app/default/index.html`; raw template preserved at `/app/default/index.html.tpl` for initContainer use (`envsubst`)
@@ -111,7 +111,7 @@ Only GET and HEAD are accepted; other methods return 405 with Allow: GET, HEAD.
 
 ## Registry
 
-    quay.io/meddleware-org/static-server
+    quay.io/meddleware/static-server
     docker.io/meddleware/static-server
 
 ## Publishing (Makefile)
@@ -124,7 +124,7 @@ Only GET and HEAD are accepted; other methods return 405 with Allow: GET, HEAD.
 
 ## Links
 
-    Source:        https://github.com/meddleware-org/static-server
-    Issues:        https://github.com/meddleware-org/static-server/issues
-    Changelog:     https://github.com/meddleware-org/static-server/blob/main/CHANGELOG.md
-    Security:      https://github.com/meddleware-org/static-server/blob/main/SECURITY.md
+    Source:        https://github.com/meddleware-hq/static-server
+    Issues:        https://github.com/meddleware-hq/static-server/issues
+    Changelog:     https://github.com/meddleware-hq/static-server/blob/main/CHANGELOG.md
+    Security:      https://github.com/meddleware-hq/static-server/blob/main/SECURITY.md
