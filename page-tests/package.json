@@ -9,7 +9,7 @@
     "test": "playwright test"
   },
   "devDependencies": {
-    "@meddleware/frontend-config": "^0.0.22",
+    "@meddleware/frontend-config": "^0.0.23",
     "@playwright/test": "~1.66.0",
     "html-validate": "^11.29.0"
   }
