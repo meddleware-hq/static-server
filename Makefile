@@ -6,7 +6,7 @@ CONTAINER_ENGINE ?= docker
 # Each registry and its namespace are independently overridable.
 # Set REGISTRIES wholesale to restrict publishing to a subset.
 QUAY_REGISTRY       ?= quay.io
-QUAY_NAMESPACE      ?= meddleware-org
+QUAY_NAMESPACE      ?= meddleware
 DOCKERHUB_REGISTRY  ?= docker.io
 DOCKERHUB_NAMESPACE ?= meddleware
 PRIVATE_REGISTRY    ?= registry.meddleware.co.uk

@@ -206,7 +206,7 @@ The raw template is at `/app/default/index.html.tpl` inside the image.
 
 | Variable / Secret | Default | Description |
 | --- | --- | --- |
-| `QUAY_REGISTRY` / `QUAY_NAMESPACE` | `quay.io` / `meddleware-org` | quay.io registry and namespace |
+| `QUAY_REGISTRY` / `QUAY_NAMESPACE` | `quay.io` / `meddleware` | quay.io registry and namespace |
 | `DOCKERHUB_REGISTRY` / `DOCKERHUB_NAMESPACE` | `docker.io` / `meddleware` | Docker Hub |
 | `PRIVATE_REGISTRY` / `PRIVATE_NAMESPACE` | `registry.meddleware.co.uk` / `meddleware-org` | Self-hosted registry |
 | `vars.QUAY_USERNAME` / `secrets.QUAY_TOKEN` | — | quay.io credentials |
