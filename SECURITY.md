@@ -16,8 +16,9 @@ This policy covers security issues in:
 - **Dot-files are not served.** Any path segment starting with `.` is a 404 (`.env`, `.git/`, backups),
   except a leading `/.well-known/`.
 - **Directory listing is off**, and security headers are set on every response.
-- **Releases are checked and signed.** The release workflow runs the CI checks (lint, race tests,
-  govulncheck, Trivy filesystem scan) on the tagged commit and a Trivy scan of the pushed image, then
+- **Releases are checked and signed.** The release workflow requires the CI checks (lint, race tests,
+  govulncheck, Trivy filesystem scan) to have passed on the tagged commit (it reads the green run, or runs
+  them when there is none), runs a Trivy scan of the pushed image, then
   signs it keylessly. Verify against THIS repository's workflow, not any GitHub identity:
 
   ```bash

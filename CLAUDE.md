@@ -100,7 +100,7 @@ Every file has a header and every identifier a doc comment that starts with its 
 | `public/robots.txt` | Crawler policy (`Allow: /`) |
 | `scripts/smoke.sh` | Container smoke test: runs a built image and checks user, probes, headers, a 404 and the cache headers (`docker` or `podman`) |
 | `.github/workflows/go-ci.yml` | CI on push and pull requests, reused by the release: lint, vet + race tests, govulncheck, Trivy filesystem scan, image build + smoke test |
-| `.github/workflows/docker-publish.yml` | Release on a `v*` tag: runs `go-ci.yml`, then pushes the multi-platform image, scans, signs and attests it |
+| `.github/workflows/docker-publish.yml` | Release on a `v*` tag: reads the green `go-ci.yml` run of the tagged commit (runs `go-ci.yml` only when there is none), then pushes the multi-platform image to quay.io and Docker Hub, scans, signs and attests it |
 
 ## Key concepts
 
@@ -208,7 +208,6 @@ The raw template is at `/app/default/index.html.tpl` inside the image.
 | --- | --- | --- |
 | `QUAY_REGISTRY` / `QUAY_NAMESPACE` | `quay.io` / `meddleware` | quay.io registry and namespace |
 | `DOCKERHUB_REGISTRY` / `DOCKERHUB_NAMESPACE` | `docker.io` / `meddleware` | Docker Hub |
-| `PRIVATE_REGISTRY` / `PRIVATE_NAMESPACE` | `registry.meddleware.co.uk` / `meddleware-org` | Self-hosted registry |
+| `PRIVATE_REGISTRY` / `PRIVATE_NAMESPACE` | `registry.meddleware.co.uk` / `meddleware` | The private registry, Makefile only (a local `make push`). CI never writes to it: the node fills it by copying the published image by digest (ADR-0017 in the workspace repository) |
 | `vars.QUAY_USERNAME` / `secrets.QUAY_TOKEN` | — | quay.io credentials |
 | `vars.DOCKERHUB_USERNAME` / `secrets.DOCKERHUB_TOKEN` | — | Docker Hub credentials |
-| `secrets.PRIVATE_REGISTRY_USERNAME` / `secrets.PRIVATE_REGISTRY_TOKEN` | — | Self-hosted credentials |

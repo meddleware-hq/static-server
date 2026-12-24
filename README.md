@@ -320,8 +320,8 @@ The raw template is preserved at `/app/default/index.html.tpl` inside the image 
 
 | Workflow | Trigger | Action |
 | -------- | ------- | ------ |
-| `go-ci.yml` | push, pull_request, and called by the release | golangci-lint, `go vet` + `go test -race`, govulncheck, Trivy filesystem scan, a `page` job (the default page's tokens, html-validate and axe in three browsers), and an image job that builds the image and runs `scripts/smoke.sh` against it |
-| `docker-publish.yml` | tag push `v*` | runs `go-ci.yml`, then multi-platform build + push to quay.io and Docker Hub (scanned, cosign-signed, SBOM and provenance attested) and a best-effort copy of the same image (by digest, no rebuild) to the self-hosted registry |
+| `go-ci.yml` | push, pull_request, and called by the release when the tagged commit has no green run | golangci-lint, `go vet` + `go test -race`, govulncheck, Trivy filesystem scan, a `page` job (the default page's tokens, html-validate and axe in three browsers), and an image job that builds the image and runs `scripts/smoke.sh` against it |
+| `docker-publish.yml` | tag push `v*` | reads the green `go-ci.yml` run of the tagged commit (runs `go-ci.yml` only when there is none), then multi-platform build + push to quay.io and Docker Hub (scanned, cosign-signed, SBOM and provenance attested). CI never writes to the private registry: the node fills it by copying the published image by digest |
 
 See [`.github/workflows/`](.github/workflows/) for the full workflow YAML. Registry credentials
 and org coordinates are GitHub repository variables/secrets — no YAML edits needed for forks.

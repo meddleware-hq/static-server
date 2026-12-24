@@ -9,8 +9,10 @@ QUAY_REGISTRY       ?= quay.io
 QUAY_NAMESPACE      ?= meddleware
 DOCKERHUB_REGISTRY  ?= docker.io
 DOCKERHUB_NAMESPACE ?= meddleware
+# The private registry is a target of a local push only: CI never writes to it, the node fills it by
+# copying the published image by digest (ADR-0017 in the workspace repository). Namespace `meddleware` (D203).
 PRIVATE_REGISTRY    ?= registry.meddleware.co.uk
-PRIVATE_NAMESPACE   ?= meddleware-org
+PRIVATE_NAMESPACE   ?= meddleware
 
 REGISTRIES ?= \
   $(QUAY_REGISTRY)/$(QUAY_NAMESPACE) \

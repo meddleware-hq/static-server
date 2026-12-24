@@ -30,7 +30,7 @@ ConfigMap volume mounts. Any operator can override content by mounting their own
 - `LICENSE` — BSD Zero Clause (0BSD)
 - `scripts/smoke.sh` — container smoke test: runs a built image and checks user, probes, headers, a 404 and the cache headers
 - `.github/workflows/go-ci.yml` — CI on push/PR (and reused by the release): lint, vet + race tests, govulncheck, Trivy filesystem scan, image build + smoke test
-- `.github/workflows/docker-publish.yml` — release: on a `v*` tag runs the CI workflow, then pushes the multi-platform image, scans, signs and attests it
+- `.github/workflows/docker-publish.yml` — release: on a `v*` tag reads the green CI run of the tagged commit (runs the CI workflow only when there is none), then pushes the multi-platform image to quay.io and Docker Hub, scans, signs and attests it
 
 ## Runtime configuration
 
