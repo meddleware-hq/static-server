@@ -9,6 +9,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - CI: a release reads the green CI result instead of running CI again; the private-registry mirror job is removed (the private registry is filled on the node).
+- Dependencies: an override gives postcss-html (stylelint's HTML/Vue syntax, development only) htmlparser2 ^12, so domutils is 4.1.2 and the high advisories of 2026-12-24 no longer fail the audit.
 
 ## [0.1.17] - 2026-12-19
 
